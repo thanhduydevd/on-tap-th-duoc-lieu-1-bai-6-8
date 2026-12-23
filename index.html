@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>Ôn tập TH Dược liệu 1 · Bài 6–8</title>
+<style>
+:root{--green:#0f5132;--green2:#198754;--bg:#f4f7f4;--card:#fff;--ink:#17211a;--muted:#5c6b60;--line:#dbe5dc;--good:#137547;--goodbg:#e6f4ea;--bad:#b42318;--badbg:#fdecea;--amber:#8a5a00;--amberbg:#fff4d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+header{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header h1{font-size:19px;margin:0 0 2px}
+header .sub{font-size:13px;opacity:.88}
+.progresswrap{height:8px;background:rgba(255,255,255,.28);border-radius:99px;margin-top:10px;overflow:hidden}
+.progressbar{height:100%;background:#ffd166;width:0;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,40,25,.05)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats b{font-size:22px;display:block}
+.stats span{font-size:12.5px;color:var(--muted)}
+h2{font-size:17px;margin:18px 2px 10px}
+h3{font-size:15px;margin:0 0 4px}
+.sectionbtn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;font:inherit;cursor:pointer}
+.sectionbtn:active{transform:scale(.995)}
+.sectionbtn .meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mini{height:6px;background:#e7eee8;border-radius:99px;margin-top:9px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--green2);width:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button.chip,button.nav,button.danger{font:inherit;border-radius:99px;border:1px solid var(--line);background:#fff;padding:9px 14px;cursor:pointer}
+button.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+button.danger{color:var(--bad);border-color:#f0c7c2}
+.badge{display:inline-block;font-size:12px;background:#eaf3ec;color:var(--green);border-radius:99px;padding:3px 9px;margin:0 6px 8px 0;font-weight:600}
+.badge a{color:inherit}
+.qtext{font-size:17.5px;font-weight:650;margin:4px 0 14px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 13px;margin-bottom:9px;cursor:pointer;min-height:52px}
+.opt .letter{flex:0 0 28px;height:28px;border-radius:50%;background:#eef3ee;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}
+.opt.correct .letter{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .letter{background:var(--bad);color:#fff}
+.explain{border-radius:13px;padding:13px 14px;margin-top:12px;font-size:15px;display:none}
+.explain.show{display:block}
+.explain.good{background:var(--goodbg)}
+.explain.bad{background:var(--amberbg)}
+.explain b{display:block;margin-bottom:4px}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.navrow button{flex:1;padding:13px;font-weight:650}
+.navrow button:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin-top:10px}
+.grid button{font:inherit;font-size:13px;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.grid button.done-good{background:var(--goodbg);border-color:var(--good)}
+.grid button.done-bad{background:var(--badbg);border-color:var(--bad)}
+.grid button.current{outline:2.5px solid var(--green);font-weight:800}
+details.card summary{cursor:pointer;font-weight:700}
+details.card p,details.card li{font-size:14px;color:#334239}
+.hidden{display:none!important}
+.small{font-size:13px;color:var(--muted)}
+@media (prefers-color-scheme:dark){
+:root{--bg:#101612;--card:#1a221c;--ink:#e8f0e9;--muted:#a7b8ab;--line:#2e3d32;--goodbg:#123524;--badbg:#3d1a16;--amberbg:#3a2f10}
+.opt,button.chip,button.nav,.grid button{background:#1a221c;color:var(--ink)}
+.opt .letter{background:#2a372d}.mini{background:#2a372d}.badge{background:#223528;color:#9fd8b4}
+details.card p,details.card li{color:#c4d2c7}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Ôn tập TH Dược liệu 1 · Bài 6–8</h1>
+<div class="sub">Coumarin + Tanin · <span id="headProgress">0/60 câu</span></div>
+<div class="progresswrap"><div class="progressbar" id="headBar"></div></div>
+</header>
+<main>
+<section id="home">
+<div class="card stats">
+<div><b id="stDone">0</b><span>Đã làm</span></div>
+<div><b id="stGood">0</b><span>Đúng</span></div>
+<div><b id="stLeft">60</b><span>Chưa làm</span></div>
+</div>
+<div class="toolbar">
+<button class="chip" id="btnAll">Làm tất cả</button>
+<button class="chip" id="btnTodo">Câu chưa làm</button>
+<button class="chip" id="btnWrong">Câu làm sai</button>
+<button class="danger" id="btnReset">Reset toàn bộ</button>
+</div>
+<p class="small">Đáp án đã chọn được lưu tự động trên trình duyệt của điện thoại này. Tắt trang mở lại vẫn còn tiến độ, miễn là không xóa dữ liệu trình duyệt.</p>
+<div id="sections"></div>
+<details class="card">
+<summary>Phạm vi &amp; đối chiếu nguồn</summary>
+<p>Bộ câu hỏi gồm <b>60 câu trắc nghiệm</b> soạn bao quát toàn bộ nội dung 6 ảnh giáo trình TH Dược liệu 1: <b>Bài 6. Kiểm nghiệm dược liệu chứa coumarin</b> và <b>Bài 8. Kiểm nghiệm dược liệu chứa tanin</b>.</p>
+<p>Mỗi câu ghi rõ mục nguồn và giải thích theo đúng nội dung sách. Ảnh cuối cắt ở mục 2.2.1 nên phần thao tác chi tiết định lượng Folin-Ciocalteu sau đó không đưa vào để tránh tự chế. Đáp án đúng phân bố đều A/B/C/D, độ dài đáp án cân tương đương.</p>
+<p>Chữ viết tay/ghi chú bên lề trong ảnh không đưa vào câu hỏi, chỉ lấy nội dung in trong giáo trình.</p>
+</details>
+</section>
+
+<section id="quiz" class="hidden">
+<button class="chip" id="btnBack">← Danh sách phần</button>
+<h2 id="quizTitle"></h2>
+<div class="card">
+<div><span class="badge" id="qPos"></span><span class="badge" id="qPage"></span></div>
+<div class="qtext" id="qText"></div>
+<div id="opts"></div>
+<div class="explain" id="explain"></div>
+<div class="navrow">
+<button class="nav" id="btnPrev">← Câu trước</button>
+<button class="nav" id="btnNext">Câu sau →</button>
+</div>
+</div>
+<div class="card">
+<h3>Nhảy tới câu</h3>
+<div class="small">Xanh: đúng · Đỏ: sai · Viền đậm: câu đang làm</div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+</main>
+<script>
+const QUESTIONS = [{"id": "Q001", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Coumarin thuộc nhóm hợp chất nào, khung cơ bản là gì?", "options": ["Phenylpropanoid (C6–C3), khung benzo-α-pyron", "Flavonoid (C6–C3–C6), khung chromon", "Phenylpropanoid (C6–C3), khung anthraquinon theo quy trình trong sách", "Terpenoid (C5)n, khung steroid"], "answer_index": 0, "explanation": "Coumarin thuộc nhóm phenylpropanoid (C6–C3) với khung cơ bản benzo-α-pyron.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q002", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Coumarin thường tồn tại dưới dạng nào, tính chất vật lý ra sao?", "options": ["Dạng glycosid, khó kết tinh, màu vàng, không mùi trong bài thực hành này", "Dạng aglycon, dễ kết tinh, không màu, mùi thơm, đa số dễ thăng hoa", "Dạng aglycon, màu đỏ, không thăng hoa", "Dạng muối, tan tốt trong nước lạnh"], "answer_index": 1, "explanation": "Thường dạng aglycon, dễ kết tinh, không màu, có mùi thơm và đa số dễ thăng hoa.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q003", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Coumarin dạng glycosid và aglycon tan thế nào?", "options": ["Glycosid tan dung môi kém phân cực; aglycon tan nước khi kiểm nghiệm dược liệu", "Cả hai dạng đều chỉ tan trong nước", "Glycosid tan trong nước; aglycon dễ tan dung môi kém phân cực", "Cả hai dạng đều không tan dung môi nào"], "answer_index": 2, "explanation": "Dạng glycosid tan trong nước, dạng aglycon dễ tan trong dung môi kém phân cực.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q004", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Coumarin phát huỳnh quang dưới tia UV nào?", "options": ["UV 254 nm", "UV 254 và 365 nm như nhau", "Không phát huỳnh quang dưới UV", "UV 365 nm"], "answer_index": 3, "explanation": "Coumarin phát huỳnh quang dưới UV 365 nm.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q005", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Cường độ phát quang coumarin phụ thuộc vào gì?", "options": ["Nhóm oxy của phân tử và pH dung dịch", "Chỉ phụ thuộc nồng độ dịch chiết", "Chỉ phụ thuộc nhiệt độ dung dịch", "Phụ thuộc lượng than hoạt thêm vào theo điều kiện tiến hành"], "answer_index": 0, "explanation": "Cường độ phụ thuộc các nhóm oxy của phân tử coumarin và pH dung dịch.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q006", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Coumarin phát quang mạnh nhất khi có nhóm -OH ở vị trí nào?", "options": ["C-5", "C-7", "C-6", "C-8"], "answer_index": 1, "explanation": "Mạnh nhất với coumarin có -OH ở C-7 (nhiều coumarin có -OH vị trí này).", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q007", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Vì sao coumarin dễ mở vòng bởi kiềm?", "options": ["Có nhóm phenol tự do tạo muối phenolat trong quá trình định tính", "Có khung benzo-α-pyron hấp thu UV", "Có vòng lacton (ester nội), mở vòng tạo muối tan trong nước", "Có dạng aglycon dễ thăng hoa"], "answer_index": 2, "explanation": "Vòng lacton (ester nội) dễ mở bởi kiềm tạo muối tan trong nước; acid hóa thường đóng vòng lại.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q008", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Coumarin đã mở vòng bằng kiềm, khi acid hóa thì sao?", "options": ["Mở vòng tiếp tạo acid coumaric trans", "Kết tủa protein tạo tủa trắng", "Chuyển thành dạng glycosid tan nước", "Thường đóng vòng lại thành coumarin"], "answer_index": 3, "explanation": "Coumarin sẽ thường đóng vòng lại khi được acid hóa.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q009", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Mở vòng lacton coumarin đơn giản bằng kiềm tạo chất nào, phát quang ra sao?", "options": ["Dẫn chất hydroxy cinnamic dạng cis (muối acid coumarinic), phát quang yếu UV 365", "Dạng trans (muối acid coumaric), phát quang mạnh theo yêu cầu phân tích", "Muối phenolat màu đỏ, không phát quang", "Acid coumarinic dạng trans, phát quang yếu"], "answer_index": 0, "explanation": "Sau mở vòng: hydroxy cinnamic dạng cis (muối acid coumarinic), phát quang yếu trong UV 365.", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q010", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "1. Cơ sở lý thuyết", "question": "Dưới UV 365, muối acid coumarinic cis chuyển thành gì?", "options": ["Dạng cis bền hơn, phát quang yếu hơn theo quy trình trong sách", "Dạng trans (muối acid coumaric), phát quang mạnh hơn", "Coumarin đóng vòng, mất phát quang", "Dẫn chất diazo màu đỏ cam"], "answer_index": 1, "explanation": "UV 365 chuyển cis thành trans (muối acid coumaric), phát quang mạnh hơn (Hình 6.1/6.2 trong sách).", "source": "Nguồn: Bài 6 · 1"}, {"id": "Q011", "section": "Bài 6 · Coumarin — Lý thuyết", "subsection": "Mục tiêu bài 6", "question": "Các phương pháp định tính coumarin trong bài gồm gì?", "options": ["Tạo bọt, Lieberman Burchard, SKLM trong bài thực hành này", "Borntrager, vi thăng hoa, SKLM", "Đóng–mở vòng lacton, phát huỳnh quang, diazo hóa", "Gelatin muối, FeCl3, Stiasny"], "answer_index": 2, "explanation": "Mục tiêu: đóng–mở vòng lacton, phát huỳnh quang, diazo hóa.", "source": "Nguồn: Bài 6 · Mục tiêu"}, {"id": "Q012", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 1 (thân, rễ)", "question": "Phương pháp 1 chiết coumarin áp dụng cho dược liệu nào?", "options": ["Lá dược liệu chứa chlorophyll khi kiểm nghiệm dược liệu", "Hoa và quả chứa tinh dầu", "Hạt chứa nhiều dầu béo", "Thân, rễ (rễ bạch chỉ, rễ tiền hồ...)"], "answer_index": 3, "explanation": "Phương pháp 1 áp dụng dược liệu là thân, rễ.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q013", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 1 (thân, rễ)", "question": "Chiết coumarin phương pháp 1 tiến hành thế nào?", "options": ["1 g bột, 20 ml cồn 96%, đun sôi cách thủy 5 phút, lọc nóng qua giấy lọc", "1 g bột, 30 ml nước sôi, đun cách thủy 10 phút theo điều kiện tiến hành", "0,5 g bột, 10 ml MeOH 80%, đun 10 phút", "1 g bột, 15 ml cồn 70%, chiết nóng 10 phút"], "answer_index": 0, "explanation": "1 g bột vào bình nón, 20 ml cồn 96%, đun sôi cách thủy 5 phút, lọc nóng qua giấy lọc thu dịch lọc định tính.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q014", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 2 (lá)", "question": "Phương pháp 2 chiết coumarin áp dụng cho dược liệu nào?", "options": ["Thân, rễ", "Lá", "Vỏ thân", "Hạt, quả"], "answer_index": 1, "explanation": "Phương pháp 2 áp dụng dược liệu là lá.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q015", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 2 (lá)", "question": "Chiết lá bước đầu tiến hành thế nào?", "options": ["1 g bột lá, 30 ml nước sôi, đun 10 phút, lọc giấy trong quá trình định tính", "0,5 g bột lá, 10 ml chloroform, lắc kỹ, lọc bông", "1 g bột lá, bình nón 100 ml, 20 ml cồn 96%, đun sôi cách thủy 5 phút, lọc qua bông", "2 g bột lá, 50 ml nước sôi, đun 10 phút"], "answer_index": 2, "explanation": "1 g bột lá, bình nón 100 ml, 20 ml cồn 96%, đun sôi cách thủy 5 phút, lọc qua bông thu dịch lọc vào bình nón khác.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q016", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 2 (lá)", "question": "Sau lọc qua bông, dịch chiết lá xử lý thế nào?", "options": ["Thêm NaOH 10%, đun 5 phút, lọc nóng theo yêu cầu phân tích", "Thêm H2SO4 25%, đun 95°C 10 phút", "Cô cạn, hòa cắn trong 2 ml MeOH", "Thêm ít than hoạt, lắc nhẹ, đun cách thủy 3 phút, lọc nóng qua giấy lọc"], "answer_index": 3, "explanation": "Thêm ít than hoạt, lắc nhẹ, đun cách thủy 3 phút, lọc nóng qua giấy lọc thu dịch lọc định tính.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q017", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 2 (lá)", "question": "Vì sao phải thêm than hoạt vào dịch chiết lá?", "options": ["Tạp chlorophyll làm dịch xanh đen khó quan sát; than hoạt làm nhạt màu", "Than hoạt chiết coumarin khỏi lá hiệu quả hơn theo quy trình trong sách", "Than hoạt mở vòng lacton coumarin", "Than hoạt tạo huỳnh quang mạnh hơn"], "answer_index": 0, "explanation": "Dịch lá có chlorophyll xanh đen rất khó quan sát; than hoạt đủ nhạt màu, tuyệt đối không cho quá nhiều, đun tiếp 3 phút lọc nóng.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q018", "section": "Bài 6 · Coumarin — Chiết xuất", "subsection": "2.1. Phương pháp 2 (lá)", "question": "Lượng than hoạt cho vào dịch chiết lá cần lưu ý gì?", "options": ["Càng nhiều càng tốt để dịch trong suốt", "Đủ để nhạt màu dung dịch, tuyệt đối không cho quá nhiều", "Đúng 1 g than hoạt cho mọi mẫu lá", "Cho than hoạt sau khi lọc nóng giấy lọc trong bài thực hành này"], "answer_index": 1, "explanation": "Lượng than hoạt đủ nhạt màu, tuyệt đối không quá nhiều.", "source": "Nguồn: Bài 6 · 2.1"}, {"id": "Q019", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.1. Đóng mở vòng lacton", "question": "Chuẩn bị ống nghiệm phản ứng đóng mở vòng thế nào?", "options": ["2 ống, mỗi ống 1 ml dịch chiết khi kiểm nghiệm dược liệu", "3 ống, mỗi ống 5 ml dịch lọc", "3 ống bằng nhau, mỗi ống 2 ml dịch lọc ở 2.1", "4 ống, mỗi ống 2 ml nước cất"], "answer_index": 2, "explanation": "Chuẩn bị 3 ống nghiệm bằng nhau, mỗi ống 2 ml dịch lọc ở 2.1.", "source": "Nguồn: Bài 6 · 2.2.1"}, {"id": "Q020", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.1. Đóng mở vòng lacton", "question": "Ống nghiệm 1 làm thế nào, hiện tượng gì?", "options": ["Thêm 0,5 ml NaOH 10%, đun 5 phút, dung dịch trong theo điều kiện tiến hành", "Thêm HCl đặc, dung dịch đục tương tự ống 2", "Thêm nước cất, dung dịch trong suốt hoàn toàn", "Thêm 4 ml nước cất, lắc đều đến khi dung dịch trở nên đục"], "answer_index": 3, "explanation": "Ống 1: thêm 4 ml nước cất lắc đều đến khi dung dịch trở nên đục.", "source": "Nguồn: Bài 6 · 2.2.1"}, {"id": "Q021", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.1. Đóng mở vòng lacton", "question": "Ống nghiệm 2* làm thế nào?", "options": ["Thêm 0,5 ml NaOH 10%, đun 5 phút cách thủy, bổ sung nước bằng thể tích ống 1", "Thêm 4 ml nước cất, lắc đến đục", "Thêm 1 ml NaOH 5%, đun 2 phút, để nguội trong quá trình định tính", "Thêm vài giọt HCl đặc, thử giấy pH"], "answer_index": 0, "explanation": "Ống 2*: 0,5 ml NaOH 10%, đun 5 phút bếp cách thủy, bổ sung nước đến thể tích bằng ống 1.", "source": "Nguồn: Bài 6 · 2.2.1"}, {"id": "Q022", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.1. Đóng mở vòng lacton", "question": "So sánh ống 2 và ống 1 thấy gì?", "options": ["Ống 2 đục hơn ống 1", "Ống 2 trong hơn ống 1", "Hai ống đục như nhau theo yêu cầu phân tích", "Ống 2 có màu đỏ cam"], "answer_index": 1, "explanation": "Quan sát thấy ống 2 trong hơn ống 1 (mở vòng tạo muối tan).", "source": "Nguồn: Bài 6 · 2.2.1"}, {"id": "Q023", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.1. Đóng mở vòng lacton", "question": "Ống nghiệm 3 làm thế nào, hiện tượng gì?", "options": ["Như ống 1 rồi thêm NaOH: trong hơn ống 2 theo quy trình trong sách", "Thêm diazonium: xuất hiện màu đỏ cam", "Như ống 2 rồi acid hóa vài giọt HCl đặc (thử giấy pH): đục hơn ống 2, tương tự ống 1", "Soi UV 365: phát quang mạnh hơn ống 2"], "answer_index": 2, "explanation": "Ống 3 như ống 2, acid hóa vài giọt HClđ (thử giấy pH): đục hơn ống 2, đục tương tự ống 1 (đóng vòng lại).", "source": "Nguồn: Bài 6 · 2.2.1"}, {"id": "Q024", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.2. Tăng huỳnh quang kiềm/UV", "question": "Chuẩn bị vết dịch chiết soi UV thế nào?", "options": ["2 ml dịch lọc chấm băng lên bản mỏng silica gel trong bài thực hành này", "10 giọt dịch chiết vào 10 ml nước cất lắc mạnh", "1 giọt dịch chiết soi UV ngay khi còn ướt", "1 ml dịch ống 2* vào chén sứ; nhỏ 1 giọt lên giấy lọc, khô, lặp lại 5–7 lần, để khô"], "answer_index": 3, "explanation": "Lấy 1 ml dịch ống 2* vào chén sứ, nhỏ 1 giọt lên giấy lọc, đợi khô dung môi, lặp lại 5–7 lần nữa, để khô.", "source": "Nguồn: Bài 6 · 2.2.2"}, {"id": "Q025", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.2. Tăng huỳnh quang kiềm/UV", "question": "Soi UV vết dịch chiết tiến hành thế nào?", "options": ["Che nửa vết bằng miếng kim loại, soi UV 365 nm trong 3–5 phút", "Soi UV 254 nm trong 10 phút không che khi kiểm nghiệm dược liệu", "Che toàn bộ vết, soi UV 365 nm 1 phút", "Nhúng thuốc thử rồi soi UV 365 nm"], "answer_index": 0, "explanation": "Che nửa vết bằng miếng kim loại, soi đèn UV 365 nm trong 3–5 phút.", "source": "Nguồn: Bài 6 · 2.2.2"}, {"id": "Q026", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.2. Tăng huỳnh quang kiềm/UV", "question": "Lấy miếng kim loại ra thấy hiện tượng gì?", "options": ["Nửa bị che phát quang sáng hơn nửa không che theo điều kiện tiến hành", "Nửa không bị che phát quang sáng hơn nửa bị che", "Hai nửa phát quang như nhau ngay lập tức", "Vết mất phát quang hoàn toàn"], "answer_index": 1, "explanation": "Nửa không bị che phát quang sáng hơn nửa bị che (cis → trans phát quang mạnh hơn).", "source": "Nguồn: Bài 6 · 2.2.2"}, {"id": "Q027", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.2. Tăng huỳnh quang kiềm/UV", "question": "Tiếp tục chiếu UV sau vài phút thì sao?", "options": ["Nửa không che tắt phát quang hẳn trong quá trình định tính", "Nửa bị che sáng gấp đôi nửa kia", "Cường độ phát quang hai nửa như nhau", "Vết chuyển màu đỏ cam rõ rệt"], "answer_index": 2, "explanation": "Tiếp tục chiếu UV: sau vài phút cường độ phát quang hai nửa như nhau.", "source": "Nguồn: Bài 6 · 2.2.2"}, {"id": "Q028", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.3. Thuốc thử diazonium", "question": "Phản ứng diazonium tiến hành thế nào?", "options": ["2 ml dịch lọc + 0,5 ml NaOH 10%, đun 5 phút, thêm HCl đặc theo yêu cầu phân tích", "1 ml dịch chiết + gelatin muối, lắc nhẹ tạo tủa trắng", "2 ml dịch chiết + 2 giọt FeCl3 1%, pha loãng 5–10 ml", "2 ml dịch lọc + 1 ml NaOH 5%, đun cách thủy 2 phút, để nguội/làm lạnh, thêm từng giọt diazonium đến màu đỏ/đỏ cam"], "answer_index": 3, "explanation": "2 ml dịch lọc, 1 ml NaOH 5%, đun cách thủy 2 phút, để nguội/làm lạnh vòi nước, thêm từ từ từng giọt diazonium đến màu đỏ hoặc đỏ cam.", "source": "Nguồn: Bài 6 · 2.2.3"}, {"id": "Q029", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.3. Thuốc thử diazonium", "question": "Phản ứng diazonium xảy ra ở pH nào, cần kiểm tra gì?", "options": ["pH kiềm yếu; kiểm tra pH dịch lọc trước khi làm phản ứng", "pH acid mạnh; kiểm tra bằng giấy pH sau phản ứng theo quy trình trong sách", "pH trung tính tuyệt đối; không cần kiểm tra", "pH kiềm mạnh; thêm dư NaOH 10%"], "answer_index": 0, "explanation": "Phản ứng ở pH kiềm yếu, kiểm tra pH dịch lọc trước khi làm.", "source": "Nguồn: Bài 6 · 2.2.3"}, {"id": "Q030", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.3. Thuốc thử diazonium", "question": "Cho quá nhiều thuốc thử diazonium thì sao?", "options": ["Màu đỏ cam càng đậm, phản ứng càng rõ", "Thuốc thử pha trong acid nên dung dịch thành pH acid, phản ứng không xảy ra", "Dung dịch thành kiềm mạnh, mở vòng lacton trong bài thực hành này", "Xuất hiện tủa trắng gelatin muối"], "answer_index": 1, "explanation": "Diazonium pha trong dung dịch acid; quá nhiều làm pH acid, phản ứng không xảy ra được.", "source": "Nguồn: Bài 6 · 2.2.3"}, {"id": "Q031", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.2.3. Thuốc thử diazonium", "question": "Thuốc thử diazonium có đặc điểm gì về nhiệt độ?", "options": ["Bền ở nhiệt độ cao, đun sôi vẫn tốt", "Chỉ phản ứng khi đun sôi cách thủy", "Không bền ở nhiệt độ cao", "Cần sấy khô trước khi sử dụng"], "answer_index": 2, "explanation": "Thuốc thử diazonium không bền ở nhiệt độ cao (nên để nguội/làm lạnh trước khi thêm).", "source": "Nguồn: Bài 6 · 2.2.3"}, {"id": "Q032", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.3.4. Vi thăng hoa", "question": "Vi thăng hoa coumarin tiến hành thế nào?", "options": ["1 g bột, 20 ml cồn 96%, đun sôi cách thủy 5 phút khi kiểm nghiệm dược liệu", "Bột vào ống nghiệm, thêm NaOH 10%, đun 5 phút", "Chén sứ cách thủy, cô cạn, hòa cắn 2 ml MeOH", "Ít bột vào chén nung nhỏ, nồi cách cát 140–180°C, đảo đều đến hết hơi nước, đậy phiến kính + bông ẩm, đun tiếp 5–10 phút"], "answer_index": 3, "explanation": "Chén nung nhỏ nồi cách cát 140–180°C, đảo đều hết hơi nước, đậy phiến kính đặt bông ẩm, đun tiếp 5–10 phút, thỉnh thoảng thay bông.", "source": "Nguồn: Bài 6 · 2.3.4"}, {"id": "Q033", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.3.4. Vi thăng hoa", "question": "Tinh thể coumarin thăng hoa quan sát thế nào?", "options": ["Để nguội, soi kính hiển vi (10x) thấy nhiều tinh thể không màu", "Soi kính hiển vi thấy tinh thể hình kim màu vàng theo điều kiện tiến hành", "Nhỏ NaOH 10% tinh thể tan màu hồng", "Tinh thể màu đỏ cam trên phiến kính"], "answer_index": 0, "explanation": "Lấy phiến kính ra, để nguội, quan sát kính hiển vi (10x) thấy nhiều tinh thể không màu.", "source": "Nguồn: Bài 6 · 2.3.4"}, {"id": "Q034", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.3.4. Vi thăng hoa", "question": "Xác nhận tinh thể coumarin bằng diazonium thế nào?", "options": ["Nhỏ NaOH 10% lên phiến kính: dung dịch hồng", "Nhỏ 2–3 giọt cồn 96% hòa tan tinh thể vào ống nghiệm, thêm 2–3 giọt diazonium: màu đỏ cam", "Que bông kiềm quét tinh thể: màu hồng đến đỏ trong quá trình định tính", "Hòa tinh thể trong nước, lắc tạo bọt bền"], "answer_index": 1, "explanation": "Nhỏ 2–3 giọt cồn 96% hòa tan tinh thể, cho vào ống nghiệm, thêm 2–3 giọt diazonium xuất hiện đỏ cam.", "source": "Nguồn: Bài 6 · 2.3.4"}, {"id": "Q035", "section": "Bài 6 · Coumarin — Định tính", "subsection": "2.3.4. Vi thăng hoa", "question": "Phân biệt tinh thể coumarin với anthraquinon thế nào?", "options": ["Que bông kiềm quét tinh thể: đầu bông màu đỏ theo yêu cầu phân tích", "Nhỏ HCl đặc: tinh thể tan màu hồng", "Que bông thấm NaOH 10% quét mặt phiến kính nơi tinh thể: đầu bông không màu đỏ", "Soi UV 254: tinh thể phát quang xanh lục"], "answer_index": 2, "explanation": "Để phân biệt anthraquinon: que bông thấm NaOH 10% quét phiến kính nơi tinh thể, đầu bông không có màu đỏ.", "source": "Nguồn: Bài 6 · 2.3.4"}, {"id": "Q036", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Khái niệm", "question": "Tanin (tannin, tannoid) là hợp chất gì?", "options": ["Phenylpropanoid C6–C3 khung benzo-α-pyron theo quy trình trong sách", "Glycosid steroid/triterpen tạo bọt bền", "Hợp chất khung 9,10-diceton anthracen", "Polyphenol phức tạp nguồn gốc thực vật, vị chát, tính thuộc da"], "answer_index": 3, "explanation": "Tanin là polyphenol phức tạp, nguồn gốc thực vật, vị chát, tính thuộc da.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q037", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Khái niệm", "question": "Theo cấu trúc hóa học, tanin xếp vào 2 nhóm chính nào?", "options": ["Thủy phân được (pyrogallic) và không thủy phân được (ngưng tụ, pyrocatechin)", "Steroid và triterpen", "Tự do (aglycon) và kết hợp (glycosid) trong bài thực hành này", "Nhuận tẩy và phẩm nhuộm"], "answer_index": 0, "explanation": "Thủy phân được (tanin pyrogallic) và không thủy phân được (tanin ngưng tụ, pyrocatechin).", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q038", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Khái niệm", "question": "Tanin tan trong dung môi nào?", "options": ["Dễ tan dung môi kém phân cực như benzen, hexan khi kiểm nghiệm dược liệu", "Dễ tan kiềm loãng, hỗn hợp cồn nước; tan cồn, glycerin, propylen glycol, aceton, ethyl acetat", "Chỉ tan trong nước sôi và cồn 96%", "Không tan trong bất kỳ dung môi nào"], "answer_index": 1, "explanation": "Dễ tan kiềm loãng, cồn nước; tan cồn, glycerin, propylen glycol, aceton, ethyl acetat; không tan dung môi kém phân cực.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q039", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Khái niệm", "question": "Tanin không tan trong loại dung môi nào?", "options": ["Kiềm loãng và cồn nước", "Cồn, glycerin, aceton", "Dung môi kém phân cực", "Ethyl acetat, propylen glycol"], "answer_index": 2, "explanation": "Không tan trong dung môi kém phân cực.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q040", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Định tính tanin", "question": "Phản ứng đặc trưng của tanin chính thức là gì?", "options": ["Phản ứng nhóm OH phenol với FeCl3", "Phát huỳnh quang dưới UV 365 nm", "Đóng–mở vòng lacton bằng kiềm", "Kết tủa protein"], "answer_index": 3, "explanation": "Kết tủa protein là phản ứng đặc trưng của tanin chính thức.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q041", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Định tính tanin", "question": "Kết tủa protein thực hiện bằng cách nào?", "options": ["Dung dịch protein (gelatin muối) hoặc phản ứng thuộc da (nhỏ dịch thử lên da sống)", "Thuốc thử diazonium ở pH kiềm yếu", "Dung dịch FeCl3 1% pha loãng nước", "Que bông thấm NaOH 10% quét phiến kính theo điều kiện tiến hành"], "answer_index": 0, "explanation": "Với dung dịch protein (gelatin muối) hoặc thuộc da (nhỏ dịch thử lên da sống).", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q042", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Định tính tanin", "question": "Phản ứng nhóm OH phenol định tính tanin có đặc trưng không?", "options": ["Đặc trưng nhất của tanin chính thức", "Không đặc trưng, chỉ xác nhận hiện diện OH phenol", "Chỉ dương tính riêng với tanin pyrogallic", "Chỉ dương tính riêng với tanin pyrocatechin trong quá trình định tính"], "answer_index": 1, "explanation": "Không phải phản ứng đặc trưng; chỉ xác nhận OH phenol của tanin, pseudotanin, flavonoid, phenol đơn giản...", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q043", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Định tính tanin", "question": "Thuốc thử phản ứng OH phenol thường dùng là gì?", "options": ["Gelatin muối và da sống", "Diazonium và NaOH 5%", "Dung dịch muối sắt III, muối chì acetat, hoặc muối kim loại khác", "Vanilin–acid sulfuric và H2SO4 theo yêu cầu phân tích"], "answer_index": 2, "explanation": "Thường dùng muối sắt III, muối chì acetat, hoặc các muối kim loại khác.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q044", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Phân biệt PG/PC", "question": "Phân biệt tanin pyrogallic (PG) và pyrocatechin (PC) dựa vào gì?", "options": ["Phản ứng kết tủa protein gelatin muối theo quy trình trong sách", "Phát huỳnh quang UV 365 trong kiềm", "Đóng mở vòng lacton và diazo hóa", "Phản ứng thế và ngưng tụ trên nhân thơm tanin PC (Stiasny, nước brom) hoặc màu FeCl3 khác nhau"], "answer_index": 3, "explanation": "Dựa phản ứng thế/ngưng tụ nhân thơm PC (Stiasny, nước brom) hoặc tạo màu khác nhau của FeCl3 với hai loại.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q045", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Định lượng tannoid", "question": "Các phương pháp định lượng tanin gồm những gì?", "options": ["Kết tủa protein, kết tủa ion kim loại, chuẩn độ oxy hóa, đo màu...", "Đo quang Folin-Ciocalteu duy nhất trong bài thực hành này", "Bột da duy nhất theo DĐVN V", "SKLM bán định lượng và chỉ số bọt"], "answer_index": 0, "explanation": "Nhiều phương pháp: kết tủa protein, kết tủa ion kim loại, chuẩn độ oxy hóa, đo màu... tùy mục đích, nguyên liệu, điều kiện.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q046", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Định lượng tannoid", "question": "DĐVN V (2018, phụ lục 12, PL-274) quy định định lượng tanin bằng gì?", "options": ["Kết tủa protein hoặc chuẩn độ oxy hóa khi kiểm nghiệm dược liệu", "Một trong hai: phương pháp bột da hoặc Folin-Ciocalteu", "Đo màu hoặc kết tủa ion kim loại", "Bột da và Folin-Ciocalteu đồng thời"], "answer_index": 1, "explanation": "DĐVN V quy định một trong hai: bột da hoặc Folin-Ciocalteu.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q047", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Folin-Ciocalteu", "question": "Nguyên lý Folin-Ciocalteu xác định polyphenol thế nào?", "options": ["Đo quang; sản phẩm đỏ cam hấp thu 365 nm theo điều kiện tiến hành", "Chuẩn độ oxy hóa bằng thuốc thử Folin", "Đo quang; wolfram/molibden thuốc thử (vàng) bị khử tạo sản phẩm xanh, hấp thu cực đại 760 nm", "Kết tủa protein đo độ đục 760 nm"], "answer_index": 2, "explanation": "Polyphenol xác định đo quang với Folin-Ciocalteu; W/Mo (vàng) bị khử thành sản phẩm xanh, hấp thu cực đại 760 nm.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q048", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Folin-Ciocalteu", "question": "Hàm lượng polyphenol toàn phần xác định dựa vào gì?", "options": ["Đường chuẩn coumarin phát quang trong quá trình định tính", "Chỉ số Rf trên sắc ký đồ", "Khối lượng tủa gelatin muối", "Đường tuyến tính của chuẩn acid gallic"], "answer_index": 3, "explanation": "Dựa vào đường tuyến tính của chuẩn acid gallic.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q049", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Folin-Ciocalteu", "question": "Ưu nhược điểm phương pháp Folin-Ciocalteu là gì?", "options": ["Rất nhạy, chính xác nhưng không đặc hiệu", "Đặc hiệu cao nhưng kém nhạy", "Chậm, kém chính xác nhưng đặc hiệu theo yêu cầu phân tích", "Chỉ dương tính riêng nhóm tanin"], "answer_index": 0, "explanation": "Rất nhạy, chính xác nhưng không đặc hiệu; dương tính chất OH phenol có khả năng khử, không phân biệt nhóm chất.", "source": "Nguồn: Bài 8 · 1"}, {"id": "Q050", "section": "Bài 8 · Tanin — Lý thuyết", "subsection": "Mục tiêu bài 8", "question": "Bài 8 yêu cầu phân biệt 2 loại tanin nào, định lượng bằng gì?", "options": ["Thủy phân được và ngưng tụ; định lượng bột da theo quy trình trong sách", "Pyrogallic và pyrocatechin; định lượng polyphenol Folin-Ciocalteu", "PG và PC; định lượng chuẩn độ oxy hóa", "Tanin và pseudotanin; định lượng đo màu"], "answer_index": 1, "explanation": "Phân biệt pyrogallic/pyrocatechin bằng phản ứng hóa học; định lượng polyphenol Folin-Ciocalteu.", "source": "Nguồn: Bài 8 · Mục tiêu"}, {"id": "Q051", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.1. Chiết tanin", "question": "Chiết tanin từ dược liệu tiến hành thế nào?", "options": ["1 g bột, 20 ml cồn 96%, đun sôi cách thủy 5 phút, lọc nóng trong bài thực hành này", "1 g bột, 15 ml cồn 70%, chiết nóng 10 phút, cô cạn", "1 g bột, bình nón 100 ml, 30 ml nước sôi, đun cách thủy 10 phút thỉnh thoảng lắc, lọc nóng giấy lọc", "0,5 g bột, 10 ml MeOH 80%, đun cách thủy 10 phút"], "answer_index": 2, "explanation": "1 g bột bình nón 100 ml, 30 ml nước sôi, đun cách thủy 10 phút thỉnh thoảng lắc đều, lọc nóng qua giấy lọc lấy dịch lọc.", "source": "Nguồn: Bài 8 · 2.1.1"}, {"id": "Q052", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.2. Protein", "question": "Phản ứng với dung dịch protein tiến hành thế nào?", "options": ["2 ml dịch chiết + 2 giọt FeCl3 1%", "2 ml dịch chiết + 1 ml Stiasny, đun 10 phút", "2 ml dịch chiết + 1 giọt nước Br2", "1 ml dịch chiết + vài giọt TT gelatin muối, lắc nhẹ"], "answer_index": 3, "explanation": "Ống nghiệm 1 ml dịch chiết, thêm vài giọt TT gelatin muối, lắc nhẹ.", "source": "Nguồn: Bài 8 · 2.1.2"}, {"id": "Q053", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.2. Protein", "question": "Phản ứng protein dương tính khi nào?", "options": ["Có tủa trắng", "Có tủa bông", "Dung dịch màu xanh đen", "Dung dịch màu đỏ cam"], "answer_index": 0, "explanation": "Dương tính nếu có tủa trắng.", "source": "Nguồn: Bài 8 · 2.1.2"}, {"id": "Q054", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.3. FeCl3 1%", "question": "Phản ứng FeCl3 1% tiến hành thế nào?", "options": ["1 ml dịch chiết + vài giọt gelatin muối, lắc nhẹ khi kiểm nghiệm dược liệu", "2 ml dịch chiết + 2 giọt FeCl3 1%, pha loãng 5–10 ml nước dễ quan sát màu", "2 ml dịch lọc + 1 ml NaOH 5%, đun 2 phút", "2 ml dịch chiết + 1 giọt nước Br2"], "answer_index": 1, "explanation": "2 ml dịch chiết, thêm 2 giọt FeCl3 1%, pha loãng 5–10 ml nước dễ quan sát màu.", "source": "Nguồn: Bài 8 · 2.1.3"}, {"id": "Q055", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.3. FeCl3 1%", "question": "Tanin pyrogallic và pyrocatechin với FeCl3 cho màu gì?", "options": ["Pyrogallic xanh rêu, pyrocatechin xanh đen", "Cả hai đều màu đỏ cam", "Pyrogallic xanh đen, pyrocatechin xanh rêu", "Pyrogallic tủa trắng, pyrocatechin tủa bông"], "answer_index": 2, "explanation": "Pyrogallic màu xanh đen, pyrocatechin màu xanh rêu.", "source": "Nguồn: Bài 8 · 2.1.3"}, {"id": "Q056", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.4. Stiasny", "question": "Phản ứng Stiasny tiến hành thế nào?", "options": ["2 ml dịch chiết + 1 giọt nước Br2", "1 ml dịch chiết + gelatin muối, lắc nhẹ theo điều kiện tiến hành", "2 ml dịch lọc + NaOH 5%, đun 2 phút", "2 ml dịch chiết + 1 ml thuốc thử Stiasny, đun cách thủy 10 phút"], "answer_index": 3, "explanation": "2 ml dịch chiết, thêm 1 ml thuốc thử Stiasny, đun cách thủy 10 phút.", "source": "Nguồn: Bài 8 · 2.1.4"}, {"id": "Q057", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.4. Stiasny", "question": "Kết quả Stiasny phân biệt hai loại tanin thế nào?", "options": ["Pyrogallic không tủa, pyrocatechin cho tủa", "Pyrogallic cho tủa, pyrocatechin không tủa", "Cả hai đều cho tủa trắng", "Pyrogallic xanh đen, pyrocatechin xanh rêu"], "answer_index": 0, "explanation": "Pyrogallic không tủa còn pyrocatechin cho tủa.", "source": "Nguồn: Bài 8 · 2.1.4"}, {"id": "Q058", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.5. Nước Brom", "question": "Phản ứng nước brom tiến hành thế nào?", "options": ["2 ml dịch chiết + 1 ml Stiasny, đun 10 phút", "2 ml dịch chiết + 1 giọt nước Br2", "1 ml dịch chiết + vài giọt gelatin muối", "2 ml dịch chiết + 2 giọt FeCl3 1%"], "answer_index": 1, "explanation": "2 ml dịch chiết, thêm 1 giọt nước Br2.", "source": "Nguồn: Bài 8 · 2.1.5"}, {"id": "Q059", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.1.5. Nước Brom", "question": "Kết quả nước brom phân biệt hai loại tanin thế nào?", "options": ["Pyrogallic tủa bông, pyrocatechin không tủa trong quá trình định tính", "Cả hai cho tủa trắng như gelatin", "Pyrogallic không tủa, pyrocatechin cho tủa bông", "Pyrogallic xanh đen, pyrocatechin xanh rêu"], "answer_index": 2, "explanation": "Pyrogallic không tủa còn pyrocatechin cho tủa bông.", "source": "Nguồn: Bài 8 · 2.1.5"}, {"id": "Q060", "section": "Bài 8 · Tanin — Thực hành", "subsection": "2.2. Định lượng polyphenol", "question": "Mục 2.2 trong ảnh là nội dung gì?", "options": ["Định tính tanin bằng phương pháp hóa học theo yêu cầu phân tích", "Kiểm nghiệm SKLM dược liệu chứa tanin", "Chiết xuất tanin bằng cồn 96%", "Định lượng polyphenol toàn phần bằng đo quang, phương pháp Folin-Ciocalteu"], "answer_index": 3, "explanation": "2.2 Định lượng polyphenol toàn phần bằng phương pháp đo quang — Folin-Ciocalteu (ảnh cắt ở 2.2.1).", "source": "Nguồn: Bài 8 · 2.2"}];
+const KEY = 'th-duoc-lieu-1-bai6-8-quiz-v1';
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { answers = {}; }
+let currentList = [];
+let currentIdx = 0;
+let currentTitle = '';
+const $ = id => document.getElementById(id);
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(answers)); }catch(e){} }
+function isCorrect(q){ return answers[q.id] === q.answer_index; }
+function stats(list){
+  const done = list.filter(q => q.id in answers).length;
+  const good = list.filter(isCorrect).length;
+  return {done, good, total:list.length};
+}
+function groups(){
+  const map = new Map();
+  for(const q of QUESTIONS){
+    const k = q.section + '||' + q.subsection;
+    if(!map.has(k)) map.set(k, {section:q.section, subsection:q.subsection, items:[]});
+    map.get(k).items.push(q);
+  }
+  return [...map.values()];
+}
+function renderHome(){
+  const s = stats(QUESTIONS);
+  $('stDone').textContent = s.done;
+  $('stGood').textContent = s.good;
+  $('stLeft').textContent = s.total - s.done;
+  $('headProgress').textContent = s.done + '/' + s.total + ' câu · đúng ' + s.good;
+  $('headBar').style.width = (s.total ? s.done/s.total*100 : 0) + '%';
+  const wrap = $('sections'); wrap.innerHTML = '';
+  let lastSection = '';
+  for(const g of groups()){
+    if(g.section !== lastSection){
+      const h = document.createElement('h2'); h.textContent = g.section; wrap.appendChild(h);
+      lastSection = g.section;
+    }
+    const gs = stats(g.items);
+    const pages = [];
+    const b = document.createElement('button');
+    b.className = 'sectionbtn';
+    b.innerHTML = '<h3></h3><div class="meta"><span>Trang ' + Math.min(...pages) + '–' + Math.max(...pages) + '</span><span>' + gs.done + '/' + gs.total + ' câu · đúng ' + gs.good + '</span></div><div class="mini"><i style="width:' + (gs.total?gs.done/gs.total*100:0) + '%"></i></div>';
+    b.querySelector('h3').textContent = g.subsection;
+    b.onclick = () => startQuiz(g.items, g.subsection);
+    wrap.appendChild(b);
+  }
+}
+function startQuiz(list, title){
+  if(!list.length){ alert('Chưa có câu nào trong mục này.'); return; }
+  currentList = list; currentTitle = title;
+  const firstTodo = list.findIndex(q => !(q.id in answers));
+  currentIdx = firstTodo >= 0 ? firstTodo : 0;
+  $('home').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  $('quizTitle').textContent = title;
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+function renderQuestion(){
+  const q = currentList[currentIdx];
+  $('qPos').textContent = 'Câu ' + (currentIdx+1) + '/' + currentList.length + ' · ' + q.id;
+  $('qPage').textContent = q.source;
+  $('qText').textContent = q.question;
+  const opts = $('opts'); opts.innerHTML = '';
+  q.options.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    if(q.id in answers){
+      if(i === q.answer_index) b.classList.add('correct');
+      else if(i === answers[q.id]) b.classList.add('wrong');
+    }
+    b.innerHTML = '<span class="letter">' + 'ABCD'[i] + '</span><span></span>';
+    b.querySelector('span:last-child').textContent = text;
+    b.onclick = () => { answers[q.id] = i; save(); renderQuestion(); };
+    opts.appendChild(b);
+  });
+  const ex = $('explain');
+  if(q.id in answers){
+    const ok = isCorrect(q);
+    ex.className = 'explain show ' + (ok ? 'good' : 'bad');
+    ex.innerHTML = '<b>' + (ok ? '✓ Đúng rồi' : '✗ Chưa đúng — đáp án đúng là ' + 'ABCD'[q.answer_index]) + '</b><span></span>';
+    ex.querySelector('span').textContent = q.explanation;
+  } else {
+    ex.className = 'explain'; ex.innerHTML = '';
+  }
+  $('btnPrev').disabled = currentIdx === 0;
+  $('btnNext').disabled = currentIdx === currentList.length - 1;
+  const grid = $('grid'); grid.innerHTML = '';
+  currentList.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    if(item.id in answers) b.classList.add(isCorrect(item) ? 'done-good' : 'done-bad');
+    if(i === currentIdx) b.classList.add('current');
+    b.onclick = () => { currentIdx = i; renderQuestion(); window.scrollTo(0,0); };
+    grid.appendChild(b);
+  });
+}
+$('btnBack').onclick = () => { $('quiz').classList.add('hidden'); $('home').classList.remove('hidden'); renderHome(); window.scrollTo(0,0); };
+$('btnPrev').onclick = () => { if(currentIdx>0){ currentIdx--; renderQuestion(); window.scrollTo(0,0);} };
+$('btnNext').onclick = () => { if(currentIdx<currentList.length-1){ currentIdx++; renderQuestion(); window.scrollTo(0,0);} };
+$('btnAll').onclick = () => startQuiz(QUESTIONS, 'Tất cả các mục');
+$('btnTodo').onclick = () => startQuiz(QUESTIONS.filter(q => !(q.id in answers)), 'Câu chưa làm');
+$('btnWrong').onclick = () => startQuiz(QUESTIONS.filter(q => (q.id in answers) && !isCorrect(q)), 'Câu làm sai');
+$('btnReset').onclick = () => {
+  if(confirm('Xóa toàn bộ đáp án đã lưu và làm lại từ đầu?')){
+    answers = {}; save(); renderHome();
+  }
+};
+renderHome();
+</script>
+</body>
+</html>
